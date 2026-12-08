@@ -1,0 +1,8 @@
+[
+    { "id": 1, "title": "Clean Code", "author": "Robert C. Martin", "year": 2008 },
+    { "id": 2, "title": "The Pragmatic Programmer", "author": "Andrew Hunt", "year": 1999 },
+    { "id": 3, "title": "Eloquent JavaScript", "author": "Marijn Haverbeke", "year": 2018 },
+    { "id": 4, "title": "Don't Make Me Think", "author": "Steve Krug", "year": 2000 },
+    { "id": 5, "title": "Introduction to Algorithms", "author": "Thomas H. Cormen", "year": 1990 },
+    { "id": 6, "title": "Deep Learning", "author": "Ian Goodfellow", "year": 2016 }
+]

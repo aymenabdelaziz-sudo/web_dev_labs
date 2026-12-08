@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club Library</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- api.js first: main.js uses its functions -->
+  <script src="js/api.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Club Library</h1>
+    <p>The books of the ENSIA reading club.</p>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="books-title">
+      <h2 id="books-title">Books</h2>
+      <div class="toolbar">
+        <label for="search">Search</label>
+        <input type="search" id="search" placeholder="title or author">
+        <span id="count" class="count"></span>
+      </div>
+      <p id="status" class="status" role="status">Loading the books...</p>
+      <ul id="book-list" class="book-list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Add a book</h2>
+      <form id="book-form" novalidate>
+        <label for="title">Title</label>
+        <input id="title" name="title">
+        <label for="author">Author</label>
+        <input id="author" name="author">
+        <label for="year">Year</label>
+        <input id="year" name="year" type="number">
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit">Add the book</button>
+      </form>
+    </section>
+
+  </main>
+</body>
+</html>
