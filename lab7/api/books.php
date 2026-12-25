@@ -97,7 +97,7 @@ if ($method === "POST") {
 
   $newid = empty($books) ? 1 : max(array_column($books, "id")) + 1;
   $new = ["id" => $newid, "title" => $body["title"], "author" => $body["author"], "year" => $body["year"]];
-  $books[] = $new;
+  array_unshift($books, $new);
   save($file, $books);
   answer(201, $new);
 }
