@@ -1,5 +1,5 @@
 // Lab 7 -- js/api.js: all the fetch calls of the page.
-const API_URL = "api/broken.php";
+const API_URL = "api/books.php";
 async function request(url, options) {
 const res = await fetch(url, options);
 const type = res.headers.get("Content-Type") ?? "";

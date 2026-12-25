@@ -12,7 +12,8 @@ header("Content-Type: application/json");
 // ---------- Given (do not change) ----------
 
 // Send a status and a JSON body, then stop.
-function answer($status, $data = null) {
+function answer($status, $data = null)
+{
   http_response_code($status);
   if ($data !== null) {
     echo json_encode($data);
@@ -21,12 +22,14 @@ function answer($status, $data = null) {
 }
 
 // Write the books in the file.
-function save($file, $books) {
+function save($file, $books)
+{
   file_put_contents($file, json_encode($books, JSON_PRETTY_PRINT));
 }
 
 // The error message for a wrong value, or "" when the value is correct.
-function check($key, $value) {
+function check($key, $value)
+{
   if ($key === "title" && (!is_string($value) || strlen(trim($value)) < 2)) {
     return "The title is too short";
   }
@@ -67,3 +70,94 @@ if ($method === "GET" && $id === null) {
 }
 
 
+if ($method === "GET") {
+  if ($index === -1) {
+    answer(404, ["error" => "Book not found"]);
+  }
+
+  foreach ($books as $i => $book) {
+    if ($book["id"] === $id) {
+      answer(200, $books[$i]);
+    }
+  }
+}
+
+if ($method === "POST") {
+  if ($body === null) {
+    answer(400, ["error" => "NO Book Specified"]);
+  }
+
+  foreach (["title", "author", "year"] as $key) {
+    $error = check($key, $body[$key] ?? null);
+
+    if ($error !== "") {
+      answer(400, ["error" => $error]);
+    }
+  }
+
+  $newid = empty($books) ? 1 : max(array_column($books, "id")) + 1;
+  $new = ["id" => $newid, "title" => $body["title"], "author" => $body["author"], "year" => $body["year"]];
+  $books[] = $new;
+  save($file, $books);
+  answer(201, $new);
+}
+
+if ($method === "PUT") {
+
+  if ($body === null) {
+    answer(400, ["error" => "NO Book Specified"]);
+  }
+
+  if ($index === -1) {
+    answer(404, ["error" => "Book not found"]);
+  }
+
+  foreach (["title", "author", "year"] as $key) {
+    $error = check($key, $body[$key] ?? null);
+
+    if ($error !== "") {
+      answer(400, ["error" => $error]);
+    }
+  }
+
+  foreach (["title", "author", "year"] as $key) {
+    $books[$index][$key] = $body[$key];
+  }
+
+  save($file, $books);
+  answer(200, $books[$index]);
+}
+
+if ($method === "PATCH") {
+
+
+
+  if ($index === -1) {
+    answer(404, ["error" => "Book not found"]);
+  }
+
+  foreach (["title", "author", "year"] as $key) {
+
+    if (array_key_exists($key, $body ?? [])) {
+      $error = check($key, $body[$key] ?? null);
+      if ($error !== "" && array_key_exists($key, $body)) {
+        answer(400, ["error" => $error]);
+      }
+      $books[$index][$key] = $body[$key];
+    }
+  }
+
+  save($file, $books);
+  answer(200, $books[$index]);
+}
+
+if($method=== "DELETE"){
+  if ($index === -1) {
+    answer(404, ["error" => "Book not found"]);
+  }
+
+  unset($books[$index]) ;
+  $newBooks = array_values($books) ;
+  save($file,$newBooks) ;
+  answer(204) ;
+}
