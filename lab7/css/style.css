@@ -27,3 +27,4 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .book-list li button.secondary { background: #e4e7eb; color: #1f2933; }
 .status { color: var(--muted); font-style: italic; }
 .status.error, .error { color: var(--error); font-style: normal; font-weight: 600; }
+
